@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "pipeline"
+version = "0.1.0"
+description = "Log-to-training pipeline for agentic setups (OpenAgriNet)"
+requires-python = ">=3.10"
+dependencies = [
+    "spacy>=3.7",
+    "typer>=0.9",
+    "rich>=13",
+    "jsonschema>=4.20",
+    "pyyaml>=6.0",
+    "tqdm>=4.66",
+    "pytest>=8",
+]
+
+[project.optional-dependencies]
+dev = ["pytest-cov>=5", "ruff>=0.4"]
+
+[project.scripts]
+pipeline = "pipeline.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]

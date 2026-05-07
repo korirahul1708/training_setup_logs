@@ -1,0 +1,40 @@
+patterns:
+  - name: SECRET_KEY
+    regex: '(?i)(api[_\-]?key|token|secret|password|passwd|pwd)\s*[=:]\s*\S+'
+    placeholder: "[SECRET_KEY]"
+    priority: 1
+  - name: URL_TOKEN
+    regex: 'https?://[^\s]*(?:token|key|auth|secret|api)[^\s]*'
+    placeholder: "[URL_REDACTED]"
+    priority: 1
+  - name: EMAIL
+    regex: '[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}'
+    placeholder: "[EMAIL]"
+    priority: 2
+  - name: PHONE
+    regex: '(\+?91[-.\s]?)?(\(?\d{3}\)?[-.\s]\d{3}[-.\s]\d{4}|\d{10})'
+    placeholder: "[PHONE]"
+    priority: 2
+  - name: AADHAAR
+    regex: '\b[2-9]\d{3}\s?\d{4}\s?\d{4}\b'
+    placeholder: "[ID]"
+    priority: 1
+  - name: PAN
+    regex: '\b[A-Z]{5}[0-9]{4}[A-Z]\b'
+    placeholder: "[ID]"
+    priority: 1
+  - name: IP_ADDRESS
+    regex: '\b(?:(?:25[0-5]|2[0-4]\d|[01]?\d\d?)\.){3}(?:25[0-5]|2[0-4]\d|[01]?\d\d?)\b'
+    placeholder: "[IP_ADDRESS]"
+    priority: 3
+  - name: COORDINATES
+    regex: '[-+]?(?:[1-8]?\d(?:\.\d+)?|90(?:\.0+)?),\s*[-+]?(?:180(?:\.0+)?|(?:1[0-7]\d|[1-9]?\d)(?:\.\d+)?)'
+    placeholder: "[LOCATION]"
+    priority: 3
+
+ner_labels: [PERSON, ORG, GPE, LOC]
+ner_placeholder_map:
+  PERSON: "[PERSON]"
+  ORG: "[ORG]"
+  GPE: "[LOCATION]"
+  LOC: "[LOCATION]"
